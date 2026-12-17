@@ -27,6 +27,14 @@ in
     (link "${home}/.local/share/containers/storage/secrets" "${coop}/secrets")
   ];
 
+  # Paths every user service, container unit and shell can refer to, for example
+  # Volume=${COOP_VOLUMES}/pihole/etc:/etc/pihole in a container unit.
+  systemd.user.settings.Manager.DefaultEnvironment = "COOP_ROOT=${coop} COOP_VOLUMES=${coop}/volumes";
+  environment.sessionVariables = {
+    COOP_ROOT = coop;
+    COOP_VOLUMES = "${coop}/volumes";
+  };
+
   # The user's systemd reads the container units from the NAS when it starts, so it waits for
   # the drive. If the drive is missing the mount gives up after 30 seconds and logins go on,
   # just without the containers.
