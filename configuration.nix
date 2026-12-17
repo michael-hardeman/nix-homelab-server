@@ -36,14 +36,14 @@
     isNormalUser = true;
     # Start this user's services (the containers and Coop) at boot, without a login.
     linger = true;
-    extraGroups = [ "wheel" ];
+    extraGroups = [ "wheel" "nas" ];
     openssh.authorizedKeys.keys = [
       "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCXfBEtNLgAO1yDLjugfVCi8M8ZjHNv+dzgwC5GsIcRwv9ORcuBg3WBmHbszVVmQblKb04J92M0kEny1aqAhSq0u5VXJXNa1EnBxzJpnzXmejJzDysjFjguD/J4UJkQcy9uQb2/x6nsP5gz8XM7Phvz2H9j7viWIkozf1fG0RDJfnV140C1He5XSvynSWE266gevlPUwmeSvyZ8zMOabrZUNMTFT+W0wro5YMUiSI9iUwOSoQjbFphsFhNQNMa5amT9pEtV4/tROItxQ7yDa3/D4m/vlMakNE9JPSITdwqJx6ZqEamBdzbNhaVx0O86uxezqwrIrAQdFieoWvrY3ns4UznBECz4MvDP8BFJsuR9llFZQkp++s+kO4MZOstcQYZEoyV9VvBuR8feqxA2/LE5NzwU5umsfWISDGaCuRf0F4FA+MYyShX0TVgqA5YuAR14kglcEUOkm+HiWcqGVs+CyJ/bxwHzos61F+OjB0g4aqitzZX4VduBUnXeg3qPe38= michael@server-nix"
     ];
   };
   users.users.rada = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ];
+    extraGroups = [ "wheel" "nas" ];
     openssh.authorizedKeys.keys = [
       "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDOel2Xlncadvw609FLiIx2+PvnWSM0REAB6fIwqKHQp5SRuQsEfgfc4J5e+wq/hr0CsMv+HsT3F/XmGPGe0MWs/p9wWAVpXPPX6kvfHFjB02mLy2QxAcL5WBPkhCYDtTQLUhcAvjAA5TlLYlyX/rjDxU+n+fFuSJeNAV3WdhhYxZmHgouyhlXbdvQJffZMGMFaI6FyNi2BFscaqVhVpSSD92/UA86n22VpWTB5CVAq75euxYLJBM4FDby55HUJ78UihL1yYcv5rPE6J7zEcsYan8qRc0REM2T73qrNYbrDs0QluKgKhtKKEJT8K3sy1+1dzLiiNnvihqVo4gui7AwVXaKml1vcwd+6i62pN5NeileEmougZyoKbx3YuLfFuqqPw0PRSpbjJ26sTWk1YBcP5FKTKTW3ymSl5EycjMr3+hb9IcIB543DxHYqMW7/D9oX4jBI27P3HZF/hyMKQeZ+JleQjMAOSs4wHUkChAH5FrvdhaQhNvH0kHYGsmxCE9ZuZg/NykAnKvFHomSN6PC5qohJFxLcvuT21JsiFxJ04pe5tdyAXhrfpyMGcvrklR7PaXPcseCtgjjjQee0NKbma0pZ0Nf6zJAb7rFT+LvoJWCJtlawo/qioGZKhkTYmjH8/mVPCRS/B4Hn25gToTZLeYz8qHYTKP7v+So8iN63Qw== rada@server-nix"
     ];
