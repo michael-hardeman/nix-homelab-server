@@ -1,6 +1,6 @@
 # Coop and its containers keep everything that is not code on the NAS, in /srv/nas/coop:
 #   units/    the Quadlet container units      (~/.config/containers/systemd)
-#   volumes/  each container's data            (~/volumes)
+#   volumes/  each container's data            ($COOP_VOLUMES)
 #   config/   Coop's settings and keys         (~/.config/coop)
 #   secrets/  the podman secret store          (~/.local/share/containers/storage/secrets)
 # The links below put them where podman and Coop look. They are created only where nothing
@@ -22,7 +22,6 @@ in
     (folder "${home}/.local/share/containers" "0700")
     (folder "${home}/.local/share/containers/storage" "0700")
     (link "${home}/.config/containers/systemd" "${coop}/units")
-    (link "${home}/volumes" "${coop}/volumes")
     (link "${home}/.config/coop" "${coop}/config")
     (link "${home}/.local/share/containers/storage/secrets" "${coop}/secrets")
   ];
