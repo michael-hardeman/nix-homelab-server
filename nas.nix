@@ -49,14 +49,21 @@ in
       Type = "oneshot";
       RemainAfterExit = true;
     };
+    path = [ pkgs.btrfs-progs ];
     script = ''
       set -eu
+      # Subvolumes added after the drive was formatted are created here.
+      for name in forgejo; do
+        [ -e "${nas}/$name" ] || btrfs subvolume create "${nas}/$name"
+      done
       layout() { chown "$2" "${nas}/$1"; chmod "$3" "${nas}/$1"; }
       layout media      michael:nas   2775
       layout family     michael:nas   2775
       layout backups    michael:nas   2770
       layout michael    michael:users 0700
       layout rada       rada:users    0700
+      # Forgejo's repositories and database; its container runs as michael.
+      layout forgejo    michael:users 0700
       layout .snapshots root:root     0755
     '';
   };
@@ -94,6 +101,7 @@ in
           michael = { };
           rada = { };
           backups = { };
+          forgejo = { };
           # Media is large and mostly re-downloadable: keep a shorter history.
           media.snapshot_preserve = "7d 4w";
         };
