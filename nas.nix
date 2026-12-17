@@ -53,7 +53,7 @@ in
     script = ''
       set -eu
       # Subvolumes added after the drive was formatted are created here.
-      for name in forgejo; do
+      for name in forgejo coop; do
         [ -e "${nas}/$name" ] || btrfs subvolume create "${nas}/$name"
       done
       layout() { chown "$2" "${nas}/$1"; chmod "$3" "${nas}/$1"; }
@@ -64,6 +64,8 @@ in
       layout rada       rada:users    0700
       # Forgejo's repositories and database; its container runs as michael.
       layout forgejo    michael:users 0700
+      # Coop: container units, their data, settings and secrets.
+      layout coop       michael:users 0700
       layout .snapshots root:root     0755
     '';
   };
@@ -102,6 +104,7 @@ in
           rada = { };
           backups = { };
           forgejo = { };
+          coop = { };
           # Media is large and mostly re-downloadable: keep a shorter history.
           media.snapshot_preserve = "7d 4w";
         };
